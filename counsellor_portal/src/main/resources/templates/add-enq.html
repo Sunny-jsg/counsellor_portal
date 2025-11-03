@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Add Enquiry | Counsellor Portal</title>
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+	<style>
+		body {
+			background: linear-gradient(135deg, #a8edea, #fed6e3);
+			min-height: 100vh;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+		}
+
+		.navbar {
+			background-color: #4e73df !important;
+		}
+
+		.nav-link {
+			color: #fff !important;
+			font-weight: 500;
+			transition: 0.3s;
+		}
+
+		.nav-link:hover {
+			color: #dbe3ff !important;
+		}
+
+		.card {
+			border: none;
+			border-radius: 1rem;
+			box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+			margin-top: 3rem;
+			background-color: #fff;
+		}
+
+		.card-header {
+			background-color: #4e73df;
+			color: white;
+			border-top-left-radius: 1rem;
+			border-top-right-radius: 1rem;
+			text-align: center;
+			font-size: 1.5rem;
+			font-weight: 600;
+			letter-spacing: 0.5px;
+		}
+
+		.form-label {
+			font-weight: 500;
+		}
+
+		.form-control, select {
+			border-radius: 0.4rem;
+			padding: 0.6rem;
+		}
+
+		.btn-primary {
+			background-color: #4e73df;
+			border: none;
+			width: 100%;
+			padding: 0.6rem;
+			font-weight: 500;
+			border-radius: 0.4rem;
+		}
+
+		.btn-primary:hover {
+			background-color: #3b5bd7;
+		}
+
+		.alert-success {
+			color: #198754;
+			text-align: center;
+			font-weight: 500;
+			margin-bottom: 0.5rem;
+		}
+
+		.alert-danger {
+			color: #dc3545;
+			text-align: center;
+			font-weight: 500;
+			margin-bottom: 0.5rem;
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- Navigation Bar -->
+	<nav class="navbar navbar-expand-lg navbar-dark">
+		<div class="container">
+			<a class="navbar-brand fw-bold text-white" href="#">Counsellor Portal</a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+				<ul class="navbar-nav">
+					<li class="nav-item"><a class="nav-link" href="dashboard">View Dashboard</a></li>
+					<li class="nav-item"><a class="nav-link active" href="enquiry">Add Enquiry</a></li>
+					<li class="nav-item"><a class="nav-link" href="view-enquiries">View Enquiries</a></li>
+					<li class="nav-item"><a class="nav-link" href="logout">Logout</a></li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<!-- Enquiry Form Card -->
+	<div class="container">
+		<div class="card mx-auto" style="max-width: 600px;">
+			<div class="card-header">Add Enquiry</div>
+			<div class="card-body">
+
+				<!-- Success & Error Messages -->
+				<p class="alert-success" th:text="${smsg}"></p>
+				<p class="alert-danger" th:text="${emsg}"></p>
+
+				<form th:action="@{/enquiry}" th:object="${enqDto}" method="post">
+					<input type="hidden" th:field="*{enqId}">
+
+					<div class="mb-3">
+						<label for="stuName" class="form-label">Student Name</label>
+						<input type="text" th:field="*{stuName}" id="stuName" class="form-control" placeholder="Enter student name" required>
+					</div>
+
+					<div class="mb-3">
+						<label for="stuPhno" class="form-label">Student Phone</label>
+						<input type="number" th:field="*{stuPhno}" id="stuPhno" class="form-control" placeholder="Enter phone number" required>
+					</div>
+
+					<div class="mb-3">
+						<label for="classMode" class="form-label">Training Mode</label>
+						<select th:field="*{classMode}" id="classMode" class="form-select" required>
+							<option value="">-Select-</option>
+							<option value="Online">Online</option>
+							<option value="Classroom">Classroom</option>
+						</select>
+					</div>
+
+					<div class="mb-3">
+						<label for="courseId" class="form-label">Select Course</label>
+						<select th:field="*{courseId}" id="courseId" class="form-select" required>
+							<option value="">-Select-</option>
+							<option th:each="course : ${courses}" th:value="${course.courseId}" th:text="${course.courseName}"></option>
+						</select>
+					</div>
+
+					<div class="mb-3">
+						<label for="enqStatus" class="form-label">Enquiry Status</label>
+						<select th:field="*{enqStatus}" id="enqStatus" class="form-select" required>
+							<option value="">-Select-</option>
+							<option value="OPEN">Open</option>
+							<option value="ENROLLED">Enrolled</option>
+							<option value="LOST">Lost</option>
+						</select>
+					</div>
+
+					<button type="submit" class="btn btn-primary">Save Enquiry</button>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
